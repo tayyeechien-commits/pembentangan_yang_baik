@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberdeck Audio Player</title>
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --player-bg: #e0e0e0;
+            --screen-bg: #c5d0c0; /* 复古液晶屏颜色 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        h1 { color: white; margin-bottom: 20px; font-size: 24px; }
+
+        /* 播放器主体外壳 */
+        .player-body {
+            width: 320px;
+            background-color: var(--player-bg);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 10px 10px 20px #000;
+            border: 4px solid #fff;
+            position: relative;
+        }
+
+        /* 顶部标志 */
+        .logo {
+            font-weight: bold;
+            font-style: italic;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        /* 液晶显示屏 */
+        .screen {
+            background-color: var(--screen-bg);
+            height: 60px;
+            border: 3px inset #888;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* 磁带/视频区域 */
+        .media-area {
+            background-color: #000;
+            height: 180px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 4px solid #555;
+        }
+
+        video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* 按钮控制区 */
+        .controls {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .btn {
+            width: 60px;
+            height: 40px;
+            background-color: #f0f0f0;
+            border: 2px solid #999;
+            border-bottom: 4px solid #666;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: 0.1s;
+        }
+
+        .btn:active {
+            border-bottom-width: 2px;
+            transform: translateY(2px);
+        }
+
+        .play-btn { color: #d32f2f; } /* 红色播放键 */
+    </style>
+</head>
+<body>
+
+    <h1>Contoh Pembentangan Yang Baik</h1>
+
+    <audio id="clickSound" src="click.mp3" preload="auto"></audio>
+
+    <div class="player-body">
+        <div class="logo">CYBERDECK <small>HI-RES SYSTEM</small></div>
+        
+        <div class="screen">
+            <div id="status">READY TO PLAY</div>
+            <div style="font-size: 12px;">00:00 / MP4 PLAYER</div>
+        </div>
+
+        <div class="media-area">
+            <video id="myVideo">
+                <source src="video.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="rewind()">REW</button>
+            <button class="btn play-btn" id="playPauseBtn" onclick="togglePlay()">PLAY</button>
+            <button class="btn" onclick="stopVideo()">STOP</button>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('myVideo');
+        const playBtn = document.getElementById('playPauseBtn');
+        const statusText = document.getElementById('status');
+        const clickSound = document.getElementById('clickSound');
+
+        // 播放点击音效
+        function playClick() {
+            // 每次点击强制从头播放，防止连续点击没声音
+            clickSound.currentTime = 0;
+            clickSound.play().catch(e => {
+                console.log("音频播放失败，请确保点击了页面激活权限:", e);
+            });
+        }
+
+        function togglePlay() {
+            playClick(); 
+            if (video.paused) {
+                video.play();
+                playBtn.innerText = "PAUSE";
+                statusText.innerText = "PLAYING...";
+            } else {
+                video.pause();
+                playBtn.innerText = "PLAY";
+                statusText.innerText = "PAUSED";
+            }
+        }
+
+        function stopVideo() {
+            playClick();
+            video.pause();
+            video.currentTime = 0;
+            playBtn.innerText = "PLAY";
+            statusText.innerText = "STOPPED";
+        }
+
+        function rewind() {
+            playClick();
+            video.currentTime -= 5;
+        }
+    </script>
+
+</body>
+</html>
